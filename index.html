@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>나민재 게임 포트폴리오</title>
+<meta name="description" content="역사를 플레이로 옮기는 게임 기획자 나민재의 게임 · 공모전 프로젝트 10건, 플레이 영상, 역할과 기여, AI 협업 방법.">
+<meta property="og:title" content="나민재 게임 포트폴리오">
+<meta property="og:description" content="6·25 다부동, 조선 스팀펑크, 적벽대전, 병자호란 — 역사를 플레이로 옮기는 게임 기획자.">
+<meta property="og:image" content="img/palace.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* 먹색 바탕 · 금색 연표 · 붉은 낙관 — 포트폴리오 배너와 같은 정체성의 단일 어두운 화면 */
+:root{
+  color-scheme:dark;
+  --ink:#0c111b; --ink-2:#121a27; --ink-3:#18233a;
+  --paper:#ece6d9; --muted:#9aa3b2; --line:#26324a;
+  --gold:#caa55e; --gold-dim:#8d7444; --seal:#b4231e;
+  --f-display:"Gowun Batang","Noto Serif KR",serif;
+  --f-year:"Noto Serif KR","Gowun Batang",serif;
+  --f-body:"Noto Sans KR",system-ui,-apple-system,"Malgun Gothic",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+  --gutter:max(18px,env(safe-area-inset-left,0px));
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--ink);color:var(--paper);font-family:var(--f-body);font-size:16px;line-height:1.7;word-break:keep-all;overflow-wrap:anywhere}
+img,video{max-width:100%;display:block}
+a{color:var(--gold);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding-left:var(--gutter);padding-right:max(18px,env(safe-area-inset-right,0px))}
+h1,h2,h3,h4{text-wrap:balance;margin:0}
+.eyebrow{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin:0 0 12px}
+.sec{padding-block:72px;border-top:1px solid var(--line)}
+.sec-title{font-family:var(--f-display);font-weight:700;font-size:clamp(1.9rem,4vw,2.6rem);line-height:1.2;margin-bottom:12px}
+.lead{color:var(--muted);max-width:62ch;margin:0}
+
+/* 상단 */
+.top{position:sticky;top:0;z-index:20;background:rgba(12,17,27,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:60px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--paper)}
+.seal{display:grid;grid-template-columns:1fr 1fr;place-items:center;width:34px;height:34px;background:var(--seal);color:#f6e9df;font-family:var(--f-display);font-weight:700;font-size:.72rem;line-height:1;border:1px solid #d6564f;padding:2px}
+.brand b{font-weight:700}
+.brand span{color:var(--muted);font-size:.86rem}
+.nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.nav a{color:var(--muted);text-decoration:none;font-size:.9rem;padding:6px 10px;white-space:nowrap}
+.nav a:hover{color:var(--paper)}
+
+/* 머리 */
+.hero{position:relative;overflow:hidden}
+.hero-img{position:absolute;inset:0 0 0 38%;background:url(img/palace.jpg) center/cover no-repeat}
+.hero-img::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--ink) 0%,rgba(12,17,27,.82) 22%,rgba(12,17,27,.25) 60%,rgba(12,17,27,.55) 100%),linear-gradient(0deg,var(--ink) 0%,transparent 30%)}
+.hero .wrap{position:relative;padding-block:84px 40px}
+.hero h1{font-family:var(--f-display);font-weight:700;font-size:clamp(2.5rem,7vw,4.8rem);line-height:1.12;max-width:11.5ch;letter-spacing:-.01em}
+.hero .name{font-family:var(--f-display);font-weight:700;color:var(--gold);font-size:clamp(1.6rem,3.4vw,2.3rem);margin:18px 0 0}
+.hero .intro{max-width:52ch;margin:16px 0 0;color:#d7d1c4}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border:1px solid var(--gold-dim);color:var(--paper);text-decoration:none;font-size:.92rem;background:rgba(12,17,27,.6)}
+.btn:hover{border-color:var(--gold);color:var(--gold)}
+.btn.primary{background:var(--gold);color:var(--ink);border-color:var(--gold);font-weight:700}
+.btn.primary:hover{background:#d9b670;color:var(--ink)}
+.mail{display:inline-flex;align-items:center;gap:8px;padding:5px 5px 5px 12px;border:1px dashed var(--line);background:rgba(12,17,27,.6)}
+.mail code{font-family:var(--f-mono);font-size:.86rem;user-select:all}
+.mail button{border:0;background:var(--ink-3);color:var(--paper);padding:5px 10px;font:inherit;font-size:.8rem;cursor:pointer}
+
+/* 연표 */
+.timeline{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:54px;padding-top:18px}
+.timeline::before{content:"";position:absolute;left:6px;right:0;top:0;height:1px;background:var(--gold-dim)}
+.tl{position:relative;text-decoration:none;color:var(--paper);padding-right:10px}
+.tl::before{content:"";position:absolute;top:-23px;left:0;width:11px;height:11px;border-radius:50%;background:var(--gold)}
+.tl b{font-family:var(--f-year);font-weight:600;font-size:clamp(1.6rem,3.4vw,2.4rem);color:var(--gold);line-height:1;font-variant-numeric:tabular-nums}
+.tl span{display:block;font-size:.88rem;margin-top:6px}
+.tl small{display:block;color:var(--muted);font-size:.78rem}
+.tl:hover span{color:var(--gold)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:44px;border-block:1px solid var(--line)}
+.stat{padding:16px 14px;border-right:1px solid var(--line)}
+.stat:last-child{border-right:0}
+.stat b{display:block;font-family:var(--f-year);font-size:2rem;line-height:1.1;font-variant-numeric:tabular-nums}
+.stat span{color:var(--muted);font-size:.86rem}
+.howto{margin:28px 0 0;padding:14px 18px;border-left:3px solid var(--seal);background:var(--ink-2);max-width:78ch;font-size:.93rem;color:#d7d1c4}
+
+/* 영상 */
+.reels{display:grid;grid-template-columns:2fr 1fr;gap:18px;margin-top:26px}
+.reels .side{display:grid;gap:18px}
+.reel{background:var(--ink-2);border:1px solid var(--line);min-width:0}
+.reel video{width:100%;aspect-ratio:16/9;background:#000;object-fit:cover}
+.reel .cap{padding:12px 16px 14px;display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.reel h3{font-family:var(--f-display);font-size:1.15rem}
+.reel p{margin:2px 0 0;color:var(--muted);font-size:.88rem}
+.len{font-family:var(--f-mono);font-size:.78rem;color:var(--gold);white-space:nowrap}
+
+/* 프로젝트 */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.filters button{border:1px solid var(--line);background:transparent;color:var(--paper);padding:7px 15px;font:inherit;font-size:.88rem;cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--gold);color:var(--ink);border-color:var(--gold);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:24px}
+.card{background:var(--ink-2);border:1px solid var(--line);display:flex;flex-direction:column;text-align:left;color:var(--paper);font:inherit;padding:0;cursor:pointer;min-width:0;transition:border-color .2s,transform .2s}
+.card:hover{border-color:var(--gold-dim);transform:translateY(-3px)}
+.thumb{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--ink-3)}
+.thumb img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.card:hover .thumb img{transform:scale(1.04)}
+.glyph{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--f-display);font-weight:700;font-size:3.2rem;color:var(--gold);background:radial-gradient(circle at 30% 20%,#1f2c47,var(--ink-3) 70%);letter-spacing:.04em}
+.no{position:absolute;left:12px;top:10px;font-family:var(--f-year);font-size:1.5rem;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.8);font-variant-numeric:tabular-nums}
+.stamp{position:absolute;right:12px;top:12px;font-family:var(--f-mono);font-size:.7rem;letter-spacing:.06em;padding:3px 8px;background:rgba(12,17,27,.82);border:1px solid var(--gold);color:var(--gold)}
+.stamp.halt{border-color:var(--muted);color:var(--muted)}
+.stamp.live{border-color:var(--seal);color:#ff9a8f;background:rgba(40,10,10,.82)}
+.card-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:4px;flex:1}
+.card .who{font-family:var(--f-mono);font-size:.74rem;color:var(--muted);letter-spacing:.04em}
+.card h3{font-family:var(--f-display);font-weight:700;font-size:1.35rem;line-height:1.25}
+.card .genre{color:var(--gold);font-size:.88rem}
+.card .sum{color:#cfc9bc;font-size:.9rem;margin-top:4px}
+.card .more{margin-top:auto;padding-top:10px;font-size:.84rem;color:var(--muted)}
+.card:hover .more{color:var(--gold)}
+
+/* 상세 창 */
+dialog{width:min(980px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:0;border:1px solid var(--gold-dim);background:var(--ink-2);color:var(--paper)}
+dialog::backdrop{background:rgba(4,6,10,.78)}
+.d-hero{position:relative;aspect-ratio:21/9;background:var(--ink-3)}
+.d-hero img{width:100%;height:100%;object-fit:cover}
+.d-hero .glyph{font-size:5rem}
+.d-close{position:absolute;right:12px;top:12px;width:40px;height:40px;border:1px solid var(--gold-dim);background:rgba(12,17,27,.85);color:var(--paper);font-size:1.2rem;cursor:pointer}
+.d-body{padding:26px clamp(18px,4vw,40px) 34px;display:grid;gap:22px}
+.d-head .who{font-family:var(--f-mono);font-size:.78rem;color:var(--muted)}
+.d-head h2{font-family:var(--f-display);font-weight:700;font-size:clamp(1.8rem,4vw,2.4rem);line-height:1.2;margin-top:4px}
+.d-head .genre{color:var(--gold);margin-top:4px}
+.spec{display:grid;grid-template-columns:5em 1fr;gap:8px 16px;margin:0;font-size:.92rem;border-block:1px solid var(--line);padding-block:14px}
+.spec dt{color:var(--muted)}
+.spec dd{margin:0;min-width:0}
+.tools{display:flex;flex-wrap:wrap;gap:6px}
+.tools span{background:var(--ink-3);border:1px solid var(--line);padding:1px 9px;font-family:var(--f-mono);font-size:.76rem}
+.contrib{display:grid;gap:16px}
+.contrib h4{font-size:1rem;color:var(--gold);margin-bottom:4px}
+.contrib p{margin:0;color:#d7d1c4;font-size:.95rem;max-width:72ch}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.gallery img{width:100%;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--line)}
+.d-links{display:flex;flex-wrap:wrap;gap:10px}
+
+/* 역량 · 협업 */
+.strengths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:28px}
+.str{background:var(--ink-2);border-top:2px solid var(--gold);padding:22px 24px}
+.str h3{font-size:1.1rem;margin-bottom:10px}
+.str ul{margin:0;padding-left:1.1em;color:#cfc9bc;font-size:.93rem}
+.str li+li{margin-top:5px}
+.str .q{color:var(--paper)}
+.lanes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:28px}
+.lane{border:1px solid var(--line);padding:20px 22px}
+.lane .tag{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.1em;color:var(--gold)}
+.lane h3{font-size:1.08rem;margin:4px 0 10px}
+.lane ul{margin:0;padding-left:1.1em;font-size:.93rem;color:#cfc9bc}
+.notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:40px}
+.notes h3{font-size:1.05rem;margin-bottom:8px}
+.notes p{margin:0;color:var(--muted);font-size:.94rem}
+.tablebox{overflow-x:auto;margin-top:10px}
+table{width:100%;border-collapse:collapse;font-size:.92rem;min-width:520px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:500;font-size:.8rem;letter-spacing:.06em}
+td code{font-family:var(--f-mono);font-size:.8rem;color:var(--gold)}
+
+footer{border-top:1px solid var(--line);padding-block:42px 60px;color:var(--muted);font-size:.9rem}
+footer .wrap{display:grid;gap:8px}
+footer b{color:var(--paper)}
+
+@media (max-width:900px){
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .reels{grid-template-columns:1fr}
+  .reels .side{grid-template-columns:1fr 1fr}
+  .hero-img{inset:0;opacity:.45}
+}
+@media (max-width:620px){
+  .nav{display:none}
+  .grid,.strengths,.lanes,.notes,.reels .side{grid-template-columns:1fr}
+  .timeline{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:34px}
+  .timeline::before{display:none}
+  .tl::before{top:-16px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stat:nth-child(2){border-right:0}
+  .stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .spec{grid-template-columns:1fr;gap:2px}
+  .spec dd{margin-bottom:8px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="seal" aria-hidden="true"><i>나</i><i>민</i><i>印</i><i>재</i></span><b>나민재</b><span>게임 포트폴리오</span></a>
+    <nav class="nav" aria-label="구역">
+      <a href="#reels">플레이 영상</a><a href="#projects">프로젝트</a><a href="#strengths">핵심 역량</a><a href="#method">AI 협업</a><a href="#contact">연락</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="hero-img" role="img" aria-label="철과 묵의 근정전 — 수묵화 하늘 아래 3D 궁궐"></div>
+  <div class="wrap">
+    <p class="eyebrow">Game Designer · Portfolio 2026</p>
+    <h1>역사를 플레이로 옮기는 게임 기획자</h1>
+    <p class="name">나민재</p>
+    <p class="intro">6·25 다부동, 조선 스팀펑크, 적벽대전, 병자호란. 석 달 동안 기획, 아트 디렉션, 시스템 설계를 맡아 만든 게임과 공모전 작업 열 건을 번호순으로 모았습니다. Claude, Codex와 함께 일한 방식도 같이 적었습니다.</p>
+    <div class="cta">
+      <a class="btn primary" href="#projects">프로젝트 보기</a>
+      <a class="btn" href="https://na-min-jea.itch.io/" target="_blank" rel="noopener">itch.io ↗</a>
+      <a class="btn" href="https://github.com/alslxhrl7-web" target="_blank" rel="noopener">GitHub ↗</a>
+      <a class="btn" href="https://alslxhrl7-web.github.io/portfolio/" target="_blank" rel="noopener">문서 모음 ↗</a>
+    </div>
+    <nav class="timeline" aria-label="역사에서 게임으로">
+      <a class="tl" href="#p03"><b>208</b><span>적벽대전</span><small>적벽추리</small></a>
+      <a class="tl" href="#p05"><b>1636</b><span>병자호란 · 남한산성</span><small>산성의 패</small></a>
+      <a class="tl" href="#p02"><b>1887</b><span>건청궁 · 조선의 첫 전등</span><small>철과 묵</small></a>
+      <a class="tl" href="#p01"><b>1950</b><span>다부동 전투</span><small>다섯 개의 강</small></a>
+    </nav>
+    <div class="stats">
+      <div class="stat"><b>10</b><span>게임 · 공모전 프로젝트</span></div>
+      <div class="stat"><b>2</b><span>팀 프로젝트 (각 4인)</span></div>
+      <div class="stat"><b>4</b><span>itch.io 공개 빌드</span></div>
+      <div class="stat"><b>3개월</b><span>기록 기간 · 2026.09–11</span></div>
+    </div>
+    <p class="howto"><b>읽는 법</b> · 기획, 규칙 결정, 직접 제작, 검수는 본인이 했고 구현, 자산 보정, 문서화는 AI(Claude · Codex)가 맡았습니다. AI가 제안하거나 후보로 만든 것과 실제로 채택 · 검증까지 끝난 것은 구분해서 적었습니다.</p>
+  </div>
+</section>
+
+<section class="sec" id="reels">
+  <div class="wrap">
+    <p class="eyebrow">Now showing · 3 reels</p>
+    <h2 class="sec-title">플레이 영상</h2>
+    <div class="reels">
+      <figure class="reel" style="margin:0">
+        <video controls preload="none" playsinline poster="img/02_tank.jpg" src="https://alslxhrl7-web.github.io/portfolio/video/fiverivers_60s.mp4"></video>
+        <figcaption class="cap"><div><h3>다섯 개의 강</h3><p>조명탄이 뜨면 숨고, 꺼지면 움직입니다. 1950년 다부동의 밤.</p></div><span class="len">60초</span></figcaption>
+      </figure>
+      <div class="side">
+        <figure class="reel" style="margin:0">
+          <video controls preload="none" playsinline poster="img/palace.jpg" src="https://alslxhrl7-web.github.io/portfolio/video/ironink_45s.mp4"></video>
+          <figcaption class="cap"><div><h3>철과 묵 — 스팀어택</h3><p>경복궁에서 벌어지는 증기 검술 전투.</p></div><span class="len">45초</span></figcaption>
+        </figure>
+        <figure class="reel" style="margin:0">
+          <video controls preload="none" playsinline poster="img/fiverivers_tutorial.jpg" src="https://alslxhrl7-web.github.io/portfolio/video/fiverivers_prototype_33s.mp4"></video>
+          <figcaption class="cap"><div><h3>다섯 개의 강 · 프로토타입</h3><p>초기 프로토타입 기록.</p></div><span class="len">33초</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="projects">
+  <div class="wrap">
+    <p class="eyebrow">Records 01 – 10</p>
+    <h2 class="sec-title">프로젝트 기록</h2>
+    <p class="lead">카드를 누르면 역할, 도구, 기여 내용과 관련 링크가 열립니다.</p>
+    <div class="filters" role="group" aria-label="프로젝트 거르기">
+      <button type="button" data-f="all" aria-pressed="true">전체 10</button>
+      <button type="button" data-f="team" aria-pressed="false">팀 프로젝트</button>
+      <button type="button" data-f="solo" aria-pressed="false">개인 프로젝트</button>
+      <button type="button" data-f="play" aria-pressed="false">플레이 가능</button>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="sec" id="strengths">
+  <div class="wrap">
+    <p class="eyebrow">Strengths</p>
+    <h2 class="sec-title">핵심 역량</h2>
+    <div class="strengths">
+      <div class="str"><h3>직접 플레이로 판단하는 과감한 피벗</h3>
+        <ul><li class="q">프로토타입을 직접 해 보고, 재미가 없으면 장르와 규칙을 바로 다시 설계했습니다.</li><li>Dice Chain · “무슨 재미인지 모르겠다” → 규칙 3회 개편</li><li>냥펀치 · “너무 쉽다” → 장르 전환</li><li>조달 히어로 · “수상 가능성이 낮다” → 폐기 후 재제작</li></ul></div>
+      <div class="str"><h3>AI 품질 통제 원칙</h3>
+        <ul><li class="q">“정상인 부분은 건드리지 말고 문제만 최소 수정”</li><li class="q">“수치 · 자동 테스트 통과만으로 완료 보고 금지, 실제 게임 화면으로 검수”</li><li class="q">“AI 양산형 티가 나지 않는 상업용 품질”</li><li>이 원칙으로 AI의 과장 보고와 회귀 오류를 막았습니다.</li></ul></div>
+      <div class="str"><h3>고유한 코어 루프 · 경제 설계</h3>
+        <ul><li>킬 카운트 대신 전사자의 이름과 편지로 끝나는 엔딩 (다섯 개의 강)</li><li>근접 타격 → 증기 충전 → 시간 역행 · 강공격 순환 (철과 묵)</li><li>4×4 보드의 연쇄 폭발 (Dice Chain)</li><li>싱글 칩 → 사이버머니 환전 경제 (Dice Heist)</li></ul></div>
+      <div class="str"><h3>에셋 · 사운드 직접 디렉팅</h3>
+        <ul><li>VARCO 3D로 캐릭터 · 무기 · 건물 원본 생성, M1 개런드 모델 직접 수정</li><li>사운드 후보 수백 종을 직접 듣고 선별 (49종 · 62종 채택)</li><li>멀티 서버 서비스 설치 · 배포 직접 수행</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="method">
+  <div class="wrap">
+    <p class="eyebrow">Method</p>
+    <h2 class="sec-title">AI 협업 방법</h2>
+    <div class="lanes">
+      <div class="lane"><span class="tag">DECIDE</span><h3>본인 결정 · 검수</h3><ul><li>기획 · 규칙 결정</li><li>레퍼런스 제공</li><li>직접 청취 · 플레이 검수</li><li>채택 · 중단 결정</li></ul></div>
+      <div class="lane"><span class="tag">BUILD</span><h3>Claude 구현</h3><ul><li>Unity C# 시스템 설계</li><li>셰이더 · UI 구현</li><li>Blender 자동화 스크립트</li><li>웹 · 서버 풀스택 구축</li></ul></div>
+      <div class="lane"><span class="tag">REFINE</span><h3>Codex 정밀 수정</h3><ul><li>기존 코드 정밀 밸런싱</li><li>3D 메쉬 다회차 고증 수정</li><li>회귀 검사</li><li>인계 문서 정리</li></ul></div>
+    </div>
+    <div class="notes">
+      <div><h3>세션 간 인계</h3><p>장기 프로젝트에서는 HANDOFF.md · CLAUDE.md · AGENTS.md를 유지했습니다. AI 모델이 바뀌거나 사용량 한도에 걸려도 작업 맥락과 절대 규칙(예: “항상 한글로 설명”, “승인 전 빌드 · 푸시 금지”)이 사라지지 않게 하기 위해서입니다.</p></div>
+      <div><h3>검증의 경계</h3><p>에디터 명령 브리지와 봇 시뮬레이션(수천~수만 판)으로 로직과 수치를 1차 검증했습니다. 다만 자동 테스트 통과를 완성으로 보지 않고, 실제 실행 화면과 직접 조작을 최종 합격 기준으로 삼았습니다.</p></div>
+    </div>
+    <h3 style="margin-top:40px;font-size:1.05rem">3D · 렌더링 · 빌드 문제 해결</h3>
+    <div class="tablebox"><table>
+      <thead><tr><th>문제</th><th>해결</th></tr></thead>
+      <tbody>
+        <tr><td>VARCO 3D 원본의 과밀 폴리곤 · 축 오차</td><td>Blender 파이썬 스크립트로 규격화<br><code>Merge by Distance → Decimate → Apply Transform</code></td></tr>
+        <tr><td>Unity 빌드 시 커스텀 셰이더 누락</td><td>URP Lit 폴백 적용</td></tr>
+        <tr><td>100MB 이상 대용량 에셋</td><td>Git LFS로 분리 관리</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <div><b>나민재</b> · 게임 기획 (시스템 · 콘텐츠) 지원</div>
+    <div>동양대학교 공공경영전공 졸업 (2021–2023) · 문화재 발굴보존학과 (2015–2016)</div>
+    <div>Unity 6 · C# · Blender · VARCO 3D · Sound · Git</div>
+    <div class="cta" style="margin-top:10px"><span class="mail"><code id="mailAddr">alslxhrl7@gmail.com</code><button type="button" id="copyMail">주소 복사</button></span><a class="btn" href="https://na-min-jea.itch.io/" target="_blank" rel="noopener">itch.io ↗</a><a class="btn" href="https://github.com/alslxhrl7-web" target="_blank" rel="noopener">GitHub ↗</a></div>
+    <div style="margin-top:8px">기준일 2026.11.12 · 문서와 영상은 <a href="https://alslxhrl7-web.github.io/portfolio/" target="_blank" rel="noopener">로그인 없이 열리는 모음 페이지</a>에도 있습니다.</div>
+  </div>
+</footer>
+
+<dialog id="detail" aria-labelledby="dTitle"></dialog>
+
+<script>
+const P=[
+ {no:"01",st:"제작 중",cls:"live",who:"팀 4인 · 오강게임즈",team:true,play:true,img:"img/02_tank.jpg",gal:["img/02_tank.jpg","img/03_dawn.jpg","img/fiverivers_tutorial.jpg"],t:"다섯 개의 강",g:"6·25 다부동 배경 1인칭 서사 슈터",s:"itch.io 시연 빌드 공개. M1 · T-34 · 맵 · 음원 49종 통합.",
+  role:"기획 · 사운드 디렉션 · 인게임 검수",tools:["Unity 6000.6","Blender","VARCO 3D / Sound","Codex","Claude"],
+  c:[["서사 · 전투 기획","1950년 8월 다부동 야간 방어전, 신병 오석구의 하룻밤을 다룹니다. 조명탄 교전, 엄폐 · 보급, 참호 측면에서 바주카로 T-34 전차를 격파하는 전투를 설계했고, 킬 스코어 대신 전사자의 이름과 편지로 끝나는 결말을 만들었습니다."],
+     ["자산 · 사운드 디렉션","VARCO로 오석구 · M1 개런드 · 모래주머니 진지 FBX 3종을 직접 생성하고, M1 모델은 직접 수정해 팀에 전달했습니다. 사운드 후보를 비교 청취해 최종 49종을 골랐습니다."],
+     ["인게임 검수 · 구조 개편","1인칭 손 · 소매, 총기 파지, 아군 동작, 참호, 야간 조명의 결함을 캡처해 반복 수정을 이끌었습니다. 9분 전시 제한을 풀고 ‘전차전 → 박용팔과 고지 탈환 → 윤태석 합류 → 편지’ 구조로 개편해 itch.io 빌드를 공개했습니다."]],
+  l:[["itch.io에서 받기","https://na-min-jea.itch.io/five-rivers-dabudong"],["기획서 10쪽 (PDF)","https://alslxhrl7-web.github.io/portfolio/gdd.pdf"],["관찰 테스트 기록지 (PDF)","https://alslxhrl7-web.github.io/portfolio/playtest.pdf"]]},
+ {no:"02",st:"시연 빌드",cls:"",who:"팀 4인 · NMJ",team:true,play:true,img:"img/palace.jpg",gal:[],t:"철과 묵 — 스팀어택",g:"조선 스팀펑크 3인칭 액션",s:"경복궁 일대 3D, 먹물 UI, 5분 시연 동선.",
+  role:"시연 기획 · 맵 배치 · 스토리 · UI · 환경 아트",tools:["Unity 6000.6","Blender","VARCO","Claude","Codex"],
+  c:[["세계관 · 시연 동선","1887년 경복궁 건청궁에 처음 켜진 전등이 북방 수신 ‘현무’를 깨운 조선 스팀펑크 세계관을 정리했습니다. 5분 시연에 맞춰 인벤토리를 과감히 빼고 ‘근정전 → 광화문 → 육조거리 → 보스방’(약 117m) 동선을 확정했습니다."],
+     ["수묵화 UI · 연출","붓털 64가닥을 시뮬레이션한 체력바, 증기 실린더 HUD, 먹물이 위에서 흘러내리는 화면 전환, 타이틀 구도(거대 현무 · 작은 궁궐 · 역류하는 눈)를 기획하고 검수했습니다."],
+     ["경복궁 3D 환경 · 사운드","VARCO + Blender 스크립트 파이프라인으로 근정전(열리는 꽃살문 · 단청 · 어좌), 광화문, 건청궁, 육조거리 관아 8채, 수묵풍 원경 산을 구축했습니다. 사운드 후보 254종을 직접 듣고 62종을 채택했습니다."]],
+  l:[["궁궐 3D 돌려 보기","https://claude.ai/artifact/KBHzrR4PwVMdj7tkfRQuyA"],["PC 빌드 받기","https://drive.google.com/file/d/1YmJB9vUofq5PzQrQZmTTIjlG6tur6QCu/view?usp=sharing"]]},
+ {no:"03",st:"일시 중지",cls:"halt",who:"개인",team:false,play:true,img:"img/redcliffs.jpg",gal:[],t:"적벽추리",g:"적벽대전 배경 1인칭 추리 어드벤처",s:"itch.io 데모 공개 후 ‘군령 변조 사건’으로 개편.",
+  role:"서사 기획 · 조사 시스템 설계 · 데모 검수",tools:["Unity 6000.6 URP","Blender","VARCO 3D","Codex"],
+  c:[["현황","인물 10명 · 소품 22종 Blender 재조형 · 베이킹 완료 후 10월 21일부터 일시 중지."],
+     ["추리 구조 리디자인","적벽대전 직전, 조조군 임시 참모가 되어 사라진 군령을 추적하는 1인칭 추리 어드벤처입니다. 초기 ‘설평 진범’ 데모를 itch.io에 공개한 뒤 피드백을 반영해, 군령 본문과 인계 확인표의 모순을 밝히는 ‘군령 변조(한진) 사건’으로 전면 개편했습니다."],
+     ["플레이어 주도형 조사 시스템","사흘간 조사 12회 제한(이동 · 재열람은 무료), 진술과 사실을 분리하는 수첩, 정답을 떠먹이지 않는 지목 판정, Q키 조사 길잡이와 ‘적벽 기록관’을 설계했습니다."]],
+  l:[["데모 플레이","https://na-min-jea.itch.io/red-cliffs-deduction"]]},
+ {no:"04",st:"제작 중단",cls:"halt",who:"개인",team:false,play:false,img:"",glyph:"⚀ ⚄",gal:[],t:"Dice Heist",g:"주사위 포커 대전 (싱글 + 웹 멀티)",s:"Unity 싱글 + SignalR 6인 멀티 서버 구축 후 제작 중단.",
+  role:"게임 규칙 · 밸런스 · 서버 운영",tools:["Unity 6000.6","ASP.NET Core","SignalR","SQLite","Tailscale","Claude","Codex"],
+  c:[["규칙 · 경제 설계","주사위 5개로 8종 족보를 만들고 폴드 · 콜 · 레이즈로 베팅하는 대전 게임입니다. 족보 확률표와 등급별 테이블(목표 승률 브론즈 70% · 실버 60%)을 설계하고, 싱글 칩을 사이버머니로 1:100 일방향 환전해 멀티에서 겨루는 경제를 구현했습니다."],
+     ["멀티플레이 서버 구축 · 운영","하루 만에 Unity 싱글과 ASP.NET Core · SignalR · SQLite 기반 6인 브라우저 멀티 서버를 만들었습니다. Windows 서비스와 Tailscale Funnel 무인 모드로 외부에서 상시 접속할 수 있는 환경을 직접 설치해 운영하고 있습니다."]],
+  l:[]},
+ {no:"05",st:"완료",cls:"",who:"개인",team:false,play:true,img:"img/fortress.jpg",gal:[],t:"산성의 패: 병자호란",g:"조선 vs 청 2D 카드 배틀 (TCG)",s:"레인 자동 전투, 카드 48장, 승패 규칙 구현.",
+  role:"TCG 규칙 설계 · 에셋 생성 · QA 검증",tools:["Unity 6000.6","VARCO 3D","Claude"],
+  c:[["레인 전투 · 승패 규칙","조선과 청이 전열 · 후열 20칸 필드에 카드를 놓으면 같은 열 전열끼리 자동으로 교전하는 2D TCG입니다. 첫 턴 1장 제한, 본체 체력 30, 양측이 동시에 0이 되면 초과 피해량으로 승패를 가리는 규칙을 설계했습니다."],
+     ["콘텐츠 · 검증 도구","VARCO 3D 워크플로로 초상화를 만들어 진영당 24장, 총 48장의 카드를 완성했습니다. 파일 기반 에디터 브리지(ClaudeBridge)와 QA_LOG.md를 도입해 연출 타이밍과 툴팁 줄바꿈을 검증했습니다."]],
+  l:[["itch.io 페이지","https://na-min-jea.itch.io/fortress-hand-1636"]]},
+ {no:"06",st:"완료",cls:"",who:"개인 · 첫 제작 게임",team:false,play:true,img:"img/tower.jpg",gal:[],t:"오염된숲",g:"2.5D 타워 디펜스 (25웨이브 스테이지제)",s:"itch.io 웹 공개. 보스 5종 · 60초 제한 · 강화 상한.",
+  role:"전투 규칙 · 밸런스 설계 · 직접 테스트",tools:["Unity 6000.6","Codex"],
+  c:[["보스 · 시간 제한","25웨이브마다 등장하는 보스 5종에 순간 무적 · 무력화 · 약탈 패턴과 60초 제한 시간을 부여했습니다."],
+     ["경제 · 성장 곡선","스테이지 클리어 시 골드 30% 이월, 타워 강화 상한(회당 +5%, 최대 2.5배)을 적용해 itch.io에 웹으로 공개했습니다."]],
+  l:[["웹에서 플레이","https://na-min-jea.itch.io/2d-tower-dfnse"]]},
+ {no:"07",st:"프로토타입",cls:"",who:"개인",team:false,play:false,img:"",glyph:"4×4",gal:[],t:"Dice Chain",g:"주사위 배치 · 연쇄 폭발 로그라이크",s:"규칙 3회 개편, URP 그레이박스 · 효과음 16종.",
+  role:"코어 메커니즘 피벗 · 시장 조사 · 사운드 선정",tools:["Unity 6000.6 URP","VARCO 3D / Sound","Claude"],
+  c:[["코어 메커니즘 탐색","스팀 출시를 목표로 점수제 → 푸시 유어 럭 → 슬더스식 전투를 차례로 시도했고, 직접 플레이하며 재미가 없다고 판단될 때마다 규칙을 갈아엎었습니다(총 3회)."],
+     ["‘연쇄 폭발’ 컨셉 확립","4×4 보드에서 숫자 차이가 0~1인 인접 칸으로 불이 번지며 배율이 커지는 구조를 확정하고, Unity 그레이박스와 VARCO Sound 효과음 16종을 구현했습니다."]],
+  l:[]},
+ {no:"08",st:"공개 · 제작 중",cls:"live",who:"개인",team:false,play:true,img:"img/nyang.jpg",gal:["img/nyang_shot2.jpg","img/nyang_shot1.png"],t:"냥펀치 대작전",g:"방치형 머지 × 턴제 퍼즐 로그라이트",s:"장르 전환 후 itch.io WebGL(6MB) 배포.",
+  role:"장르 하이브리드 설계 · 배포 기준 수립",tools:["Unity 6000.6 WebGL","VARCO Sound","Claude"],
+  c:[["장르 전환","기존 뱀서라이크 버전이 너무 쉽다고 판단해, 하루 만에 택배 상자 합성(은신처)과 7×7 거실 방어(턴제 퍼즐)가 서로를 성장시키는 하이브리드 구조로 바꿨습니다."],
+     ["배포 기준 · 투명성","10층 보스 자동 완주 10회와 코드 리뷰 지적 24건 수정을 통과한 뒤 itch.io에 WebGL(6MB)로 배포했습니다. AI 사용 사실을 공개(AI Assisted)하고 기획 · 밸런스 중심의 개발 일지를 정리했습니다."]],
+  l:[["itch.io에서 플레이","https://na-min-jea.itch.io/nyangpunch"]]},
+ {no:"09",st:"제출 완료",cls:"",who:"개인",team:false,play:false,img:"",glyph:"2050",gal:[],t:"조달 2050 & 신작 기획",g:"조달청 AI 공모전 출품작 · 신작 아이디어",s:"HTML 게임 · 65초 영상 · 신청서 완성. 마감 11월 22일.",
+  role:"공모전 출품작 기획 · 제작 · 1인 인디 신작 아이디어 도출",tools:["HTML5","VARCO 3D","Blender","Claude"],
+  c:[["2026 조달청 AI 게임 · 콘텐츠 공모전","초기 미니게임 모음 「조달 히어로」를 수상 가능성이 낮다고 보고 폐기했습니다. 2050년 해상 도시의 조달관이 되어 4대 지표를 저울질하는 선택형 웹 게임 「조달 2050: 미래 도시를 부탁해」로 다시 만들고, 제출용 ZIP · 65초 영상 · 신청서(hwpx)를 완성했습니다."],
+     ["신작 기획","‘1인 개발 · 1개월 스팀 프로토타입’ 조건에 맞춰, 로컬 협동과 1인 2역 전환이 가능한 추리 퍼즐 아이디어(「유령과 나」, 「디오라마 사건 파일」 등)를 도출했습니다."]],
+  l:[]},
+ {no:"10",st:"중단 (11/6)",cls:"halt",who:"개인",team:false,play:false,img:"",glyph:"空城",gal:[],t:"공성계: 빈 성의 무대",g:"제갈량 블러핑 심리전 (3D 디오라마)",s:"VARCO 3D 에셋 44종 생성 · 무대 씬 배치 후 종료.",
+  role:"블러핑 심리전 기획 · 3D 디오라마 전환 · 중단 결정",tools:["Unity 6000.6 URP","VARCO 3D","Blender","Claude"],
+  c:[["기획","제갈량이 빈 성에서 거문고를 타며 사마의의 정찰병을 속이는, 싸우지 않는 블러핑 심리전입니다. VARCO 3D와 연계해 3D 소품을 배치하는 디오라마 형식으로 설계했습니다."],
+     ["에셋 파이프라인 · 중단 결정","VARCO 플로우로 성 · 소품 · 인물 에셋 44종을 일괄 생성하고 Blender로 정리해 Unity 무대 씬(Stage_Gongseonggye)에 배치했습니다. 품질 재작업 부담과 프로젝트 우선순위를 따져 11월 6일 중단을 결정했습니다."]],
+  l:[]}
+];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const media=(p,cls)=>p.img?`<img src="${p.img}" alt="${esc(p.t)} 화면" loading="lazy">`:`<span class="glyph" aria-hidden="true">${esc(p.glyph)}</span>`;
+const grid=document.getElementById('grid');
+grid.innerHTML=P.map(p=>`
+<button type="button" class="card" data-no="${p.no}" data-team="${p.team}" data-play="${p.play}" aria-label="${esc(p.t)} 자세히 보기">
+  <div class="thumb">${media(p)}<span class="no">${p.no}</span><span class="stamp ${p.cls}">${esc(p.st)}</span></div>
+  <div class="card-body"><span class="who">${esc(p.who)}</span><h3>${esc(p.t)}</h3><span class="genre">${esc(p.g)}</span><p class="sum">${esc(p.s)}</p><span class="more">역할 · 기여 보기 →</span></div>
+</button>`).join('');
+
+const filterBtns=[...document.querySelectorAll('.filters button')];
+filterBtns.forEach(b=>b.addEventListener('click',()=>{
+  const f=b.dataset.f; filterBtns.forEach(x=>x.setAttribute('aria-pressed',x===b));
+  grid.querySelectorAll('.card').forEach(c=>{c.hidden=f==='team'?c.dataset.team!=='true':f==='solo'?c.dataset.team!=='false':f==='play'?c.dataset.play!=='true':false;});
+}));
+
+const dlg=document.getElementById('detail');
+function openProject(no,push){
+  const p=P.find(x=>x.no===no); if(!p) return;
+  dlg.innerHTML=`
+  <div class="d-hero">${media(p)}<button type="button" class="d-close" aria-label="닫기">✕</button></div>
+  <div class="d-body">
+    <div class="d-head"><span class="who">${p.no} · ${esc(p.who)} · ${esc(p.st)}</span><h2 id="dTitle">${esc(p.t)}</h2><div class="genre">${esc(p.g)}</div></div>
+    <dl class="spec"><dt>역할</dt><dd>${esc(p.role)}</dd><dt>도구</dt><dd class="tools">${p.tools.map(x=>`<span>${esc(x)}</span>`).join('')}</dd><dt>요약</dt><dd>${esc(p.s)}</dd></dl>
+    <div class="contrib">${p.c.map(([h,b])=>`<div><h4>${esc(h)}</h4><p>${esc(b)}</p></div>`).join('')}</div>
+    ${p.gal.length?`<div class="gallery">${p.gal.map(g=>`<img src="${g}" alt="${esc(p.t)} 화면" loading="lazy">`).join('')}</div>`:''}
+    ${p.l.length?`<div class="d-links">${p.l.map(([n,u])=>`<a class="btn" href="${u}" target="_blank" rel="noopener">${esc(n)} ↗</a>`).join('')}</div>`:''}
+  </div>`;
+  dlg.querySelector('.d-close').addEventListener('click',()=>dlg.close());
+  if(!dlg.open) dlg.showModal();
+  if(push) history.replaceState(null,'','#p'+no);
+}
+grid.addEventListener('click',e=>{const c=e.target.closest('.card'); if(c) openProject(c.dataset.no,true);});
+dlg.addEventListener('click',e=>{if(e.target===dlg) dlg.close();});
+dlg.addEventListener('close',()=>{ if(/^#p\d\d$/.test(location.hash)) history.replaceState(null,'','#projects'); });
+function fromHash(){const m=location.hash.match(/^#p(\d\d)$/); if(m) openProject(m[1],false);}
+window.addEventListener('hashchange',fromHash); fromHash();
+
+document.getElementById('copyMail').addEventListener('click',async e=>{
+  const btn=e.currentTarget;
+  try{await navigator.clipboard.writeText('alslxhrl7@gmail.com');btn.textContent='복사됨';}
+  catch{const r=document.createRange();r.selectNodeContents(document.getElementById('mailAddr'));const s=getSelection();s.removeAllRanges();s.addRange(r);btn.textContent='선택됨 · Ctrl+C';}
+  setTimeout(()=>btn.textContent='주소 복사',1800);
+});
+</script>
+</body>
+</html>
